@@ -170,3 +170,4 @@ button:disabled{opacity:.5}
 #c{width:100%}
 .b2,.b1{display:inline-flex;align-items:center;gap:8px;color:var(--n);text-decoration:none;min-height:44px}.b2.rouge{color:#b00016}
 @media(max-width:480px){.coach header{padding-inline:14px}.coach header span:nth-child(2){font-size:13px!important}}
+.carte .logo{position:absolute;right:18px;top:18px;width:min(33vw,124px);aspect-ratio:1;border-radius:50%}

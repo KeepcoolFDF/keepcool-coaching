@@ -5,7 +5,7 @@ const vue=$('#vue'),nav=$('#nav');
 const lis=(k,d=null)=>{try{return JSON.parse(localStorage.getItem('kc_'+k))??d}catch{return d}},ecris=(k,v)=>{try{v==null?localStorage.removeItem('kc_'+k):localStorage.setItem('kc_'+k,JSON.stringify(v))}catch{}};
 const I={maison:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',prog:'M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11',bal:'M4 4h16v16H4zM8 9a5.5 5.5 0 018 0l-3 3h-2z',cad:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3',x:'M6 6l12 12M18 6L6 18',g:'M15 5l-7 7 7 7',d:'M9 5l7 7-7 7',bas:'M5 9l7 7 7-7',eff:'M9 6h11v12H9l-6-6zM12 10l4 4M16 10l-4 4',play:'M8 5l11 7-11 7z'};
 const MES=[['poids','Poids','kg'],['grasse','Masse grasse','%'],['musculaire','Masse musculaire','kg'],['hydrique','Masse hydrique','%'],['viscerale','Graisse viscérale',''],['metabolisme','Métabolisme de base','kcal'],['age_metabolique','Âge métabolique','ans'],['osseuse','Masse osseuse','kg']];
-const haltere='<svg class="halt" viewBox="0 0 210 170" aria-hidden="true"><g transform="rotate(-24 105 85)"><rect x="20" y="77" width="180" height="16" rx="5" fill="#e9efed"/><rect x="42" y="28" width="26" height="114" rx="9" fill="#101413"/><rect x="42" y="28" width="8" height="114" rx="4" fill="#3b4743"/><rect x="72" y="44" width="18" height="82" rx="7" fill="#26302d"/><rect x="142" y="28" width="26" height="114" rx="9" fill="#101413"/><rect x="120" y="44" width="18" height="82" rx="7" fill="#26302d"/></g></svg>';
+const logo='<img class="logo" src="logo.png" alt="">';
 let jeton=lis('jeton'),session=lis('session'),d=null,P=[],code='',premier=null,etape='',err='',occupe=false,horsLigne=false;
 let s={v:'accueil',mesure:'poids'},L=[],son=null,verrou=null,fiche=null,retour=null;
 const jour=t=>{const m=String(t).match(/^(\d{4})-(\d\d)-(\d\d)$/),x=m?new Date(+m[1],m[2]-1,+m[3]):new Date(t);return x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
@@ -55,7 +55,7 @@ const quoi=e=>{const t=e.d&&!e.r?(e.d<60?e.d+' s':e.d%60?mn(e.d)+' min':e.d/60+'
 const V={
 accueil(){const F=faites(),p=P.findIndex(x=>!F.has(x.nom)),i=p<0?0:p,b=d.balance||[],l=b[b.length-1];return`${horsLigne?'<p class="avis">Hors connexion : tu peux quand même faire ta séance.</p>':''}<div class="noir hero"><div class="tete"><span class="marque">KEEPCOOL</span><button class="rond" data-a="verrou" aria-label="Verrouiller">${ic(I.cad)}</button></div>
 <h1>Bonjour ${esc(d.prenom)}</h1><p class="petit">${!P.length?'Ton programme arrive bientôt.':p<0?'Toutes tes séances de la semaine sont faites, bravo.':'Ta prochaine séance est prête.'}</p>
-${P.length?`<div class="carte">${haltere}<p style="font-weight:700">Environ ${minutes(P[i].L)} min</p><h2>${esc(P[i].nom)}</h2><button class="go" data-a="start" data-i="${i}">Commencer la séance</button></div>`:''}</div>
+${P.length?`<div class="carte">${logo}<p style="font-weight:700">Environ ${minutes(P[i].L)} min</p><h2>${esc(P[i].nom)}</h2><button class="go" data-a="start" data-i="${i}">Commencer la séance</button></div>`:''}</div>
 <div class="pad">${P.length?`<h2>Cette semaine</h2><div class="sem">${P.map(x=>`<div class="${F.has(x.nom)?'ok':''}">${esc(x.nom)}<br><span style="font-weight:500">${F.has(x.nom)?'Faite':'À faire'}</span></div>`).join('')}</div>`:''}
 ${d.mot?`<div class="mot"><h2>Le mot de ton coach</h2><p style="white-space:pre-line">${esc(d.mot)}</p></div>`:''}
 ${l?.poids?`<button class="pese" data-a="balance"><span>Dernière pesée<br><span class="petit">${jour(l.date)}</span></span><b class="big">${fr(l.poids)} kg</b></button>`:''}</div>`},
