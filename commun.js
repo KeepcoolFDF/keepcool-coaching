@@ -1,0 +1,42 @@
+// Partagé par l'appli adhérent et l'espace coach
+"use strict";
+const PUBLIC='/storage/v1/object/public/exercices/';
+const $=q=>document.querySelector(q);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const fr=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const mn=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const fichier=p=>CONFIG.url+PUBLIC+p.split('/').map(encodeURIComponent).join('/');
+// Même règle que app_cle() dans la base : « Presse à cuisses » = « presse a  CUISSES »
+const cle=t=>String(t??'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const ic=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+async function rpc(f,args={},jeton){
+ const h={apikey:CONFIG.cle,'Content-Type':'application/json'};
+ if(jeton)h.Authorization='Bearer '+jeton;else if(CONFIG.cle.startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.cle;
+ let r;try{r=await fetch(CONFIG.url+'/rest/v1/rpc/'+f,{method:'POST',headers:h,body:JSON.stringify(args),referrerPolicy:'no-referrer'})}catch{throw Object.assign(new Error('reseau'),{reseau:true})}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok)throw Object.assign(new Error(j?.message||'erreur '+r.status),{statut:r.status,reseau:r.status>=500});
+ return j}
+
+// ---------- Lecture des programmes de KC Dossiers ----------
+// Les coachs écrivent librement : « 1 min 30 », « 90 s », « 1'30 », « 1:30 », « 90 », « 2 »
+function secs(t,u){if(t==null||t==='')return 0;if(typeof t==='number')t=String(t);t=t.toLowerCase().replace(',','.').trim();let m;
+ if(m=t.match(/^(\d+)\s*(?::|'|’|min(?:utes?)?|mn|m)\s*(\d{1,2})(?!\d)(?!\s*(?:min|mn|m\b|'))/))return m[1]*60+ +m[2];
+ if(!(m=t.match(/\d+(?:\.\d+)?/)))return 0;const n=+m[0],r=t.slice(m.index+m[0].length);
+ // « 30-45 s » ou « 1 à 2 min » : on garde la première valeur, avec l'unité écrite à la fin
+ if(/^[^a-z'"’]*(?:à|a|-)?[^a-z'"’]*\d*(?:\.\d+)?\s*(?:h)/.test(r)&&/\bh/.test(r))return n*3600;
+ if(/min|mn|'(?!')|’|\bm\b/.test(r)&&!/^\s*s/.test(r))return Math.round(n*60);
+ if(/s|"|''/.test(r))return Math.round(n);
+ return Math.round(u==='s'||n>=10?n:n*60)}
+const kilos=t=>{const m=String(t??'').match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilos?)?\s*$/i);return m?+m[1].replace(',','.'):null};
+const entier=(t,d,max=30)=>{const m=String(t??'').match(/\d+/);return m?Math.min(max,Math.max(1,+m[0])):d};
+const TITRES={echauffement:'Échauffement',muscu:'Musculation',superset:'Superset',circuit:'Circuit',tabata:'Tabata',cardio:'Cardio',gainage:'Gainage',retour:'Fin de séance'};
+// Une séance devient une suite d'efforts : un effort = une série à faire, puis un repos.
+function efforts(seance){const L=[],blocs=seance.blocs||[{type:'muscu',exercices:seance.exercices||[]}];
+ blocs.forEach((b,bi)=>{const X=(b.exercices||[]).filter(x=>x?.nom);if(!X.length)return;
+  const base=(x,xi)=>({x:bi+'-'+xi,t:b.type,b:b.titre||TITRES[b.type]||'Séance',bk:b.consignes||'',n:x.nom,r:String(x.repetitions??''),d:secs(x.duree),c:kilos(x.charge),ct:String(x.charge??''),k:x.consignes||'',tempo:x.tempo||'',i:[x.intensite,x.fc&&'FC '+x.fc].filter(Boolean).join(', '),mot:'Série'});
+  if(b.type==='superset'){const N=entier(b.series,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),s,sn:N,p:i===X.length-1&&s<N?secs(b.repos):0}))}
+  else if(b.type==='circuit'){const N=entier(b.tours,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),mot:'Tour',s,sn:N,p:i<X.length-1?secs(b.repos_exercices):s<N?secs(b.repos_tours):0}))}
+  else if(b.type==='tabata'){const N=entier(b.series,1),R=entier(b.rounds,8);for(let s=1;s<=N;s++)for(let q=0;q<R;q++)L.push({...base(X[q%X.length],q%X.length),r:'',d:secs(b.travail,'s')||20,auto:q>0,mot:'Round',s:(s-1)*R+q+1,sn:N*R,p:q<R-1?secs(b.recuperation,'s')||10:s<N?secs(b.repos_series):0})}
+  else X.forEach((x,i)=>{const N=entier(x.series,1);for(let s=1;s<=N;s++)L.push({...base(x,i),s,sn:N,p:secs(x.repos)})})});
+ if(L.length)L[L.length-1].p=0;return L}
+const minutes=L=>Math.max(5,Math.round(L.reduce((a,e)=>a+(e.d||40)+e.p,0)/300)*5);
