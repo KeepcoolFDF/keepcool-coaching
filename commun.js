@@ -33,7 +33,7 @@ const TITRES={echauffement:'Échauffement',muscu:'Musculation',superset:'Superse
 // Une séance devient une suite d'efforts : un effort = une série à faire, puis un repos.
 function efforts(seance){const L=[],blocs=seance.blocs||[{type:'muscu',exercices:seance.exercices||[]}];
  blocs.forEach((b,bi)=>{const X=(b.exercices||[]).filter(x=>x?.nom);if(!X.length)return;
-  const base=(x,xi)=>({x:bi+'-'+xi,t:b.type,b:b.titre||TITRES[b.type]||'Séance',bk:b.consignes||'',n:x.nom,r:String(x.repetitions??''),d:secs(x.duree),c:kilos(x.charge),ct:String(x.charge??''),k:x.consignes||'',tempo:x.tempo||'',i:[x.intensite,x.fc&&'FC '+x.fc].filter(Boolean).join(', '),mot:'Série'});
+  const base=(x,xi)=>({x:bi+'-'+xi,t:b.type,b:b.titre||TITRES[b.type]||'Séance',bk:b.consignes||'',n:x.nom,r:String(x.repetitions??''),d:secs(x.duree),c:kilos(x.charge),ct:String(x.charge??''),k:x.consignes||'',tempo:x.tempo||'',i:[x.distance,x.calories,x.intensite,x.fc&&'FC '+x.fc].filter(Boolean).join(', '),mot:'Série'});
   if(b.type==='superset'){const N=entier(b.series,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),s,sn:N,p:i===X.length-1&&s<N?secs(b.repos):0}))}
   else if(b.type==='circuit'){const N=entier(b.tours,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),mot:'Tour',s,sn:N,p:i<X.length-1?secs(b.repos_exercices):s<N?secs(b.repos_tours):0}))}
   else if(b.type==='tabata'){const N=entier(b.series,1),R=entier(b.rounds,8);for(let s=1;s<=N;s++)for(let q=0;q<R;q++)L.push({...base(X[q%X.length],q%X.length),r:'',d:secs(b.travail,'s')||20,auto:q>0,mot:'Round',s:(s-1)*R+q+1,sn:N*R,p:q<R-1?secs(b.recuperation,'s')||10:s<N?secs(b.repos_series):0})}

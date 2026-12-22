@@ -39,6 +39,11 @@ Avec un compte GitHub gratuit, le dépôt doit être public. Le code est alors v
 ## Ajouter un coach
 Crée son compte dans Supabase (étape 1.4), puis donne-lui accès dans **Équipe**.
 
+## Passer de la 1.0 à la 1.1
+1. Supabase > **SQL Editor** : colle le nouveau `supabase/schema.sql` et **Run**. Rien n'est effacé : accès, codes, séances et vidéos restent.
+2. GitHub > **Add file > Upload files** : dépose les fichiers de la mise à jour (sans `config.js`).
+3. Espace coach > **Exercices** > **Ajouter la liste de base**, puis touche les machines absentes du club.
+
 ## Règles d'accès
 - Le lien contient une clé au hasard, jamais le numéro Kléo.
 - Un lien jamais ouvert expire après 14 jours. Cliquer sur « Lien et QR code » le relance.
