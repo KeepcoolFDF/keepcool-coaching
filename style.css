@@ -250,3 +250,6 @@ img.marque{display:block;height:40px;width:auto;flex:none}img.marque.grand{heigh
 .sea h1{min-height:0}
 .conf{position:sticky;bottom:12px;z-index:2;box-shadow:0 0 0 12px var(--n)}
 .sea .bas{position:sticky;bottom:0;z-index:1;background:var(--n);padding:8px 0}.sea .cons{margin:10px 0}
+/* l'espace coach défile avec la page entière */
+html:has(>body.coach){height:auto}
+.coach main{overflow:visible;overscroll-behavior:auto}
