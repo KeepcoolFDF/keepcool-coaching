@@ -33,7 +33,7 @@ const kgs=k=>k.every(v=>v===k[0])?fr(k[0])+' kg':k.map(fr).join(' / ')+' kg';
 // Charge changée par l'adhérent : flèche, ancienne valeur barrée, nouvelle, écart
 const mod=(n,a,b,x='')=>`<span class="mod ${b>a?'plus':'moins'}"><i aria-hidden="true">${b>a?'▲':'▼'}</i><span>${esc(n)}${x} : <s>${fr(a)}</s> <b>${fr(b)} kg</b> (${b>a?'+':'−'}${fr(Math.abs(b-a))})</span></span>`;
 const mods=x=>(x.detail||[]).filter(y=>y.prevu!=null&&y.kg.some(k=>k!==y.prevu)).map(y=>{const l=[...y.kg].reverse().find(k=>k!==y.prevu);return mod(y.n,y.prevu,y.kg[y.kg.length-1]!==y.prevu?y.kg[y.kg.length-1]:l)}).join('');
-const contenu=x=>x.detail?.length?`<details><summary>Voir les exercices ${ic('M5 9l7 7 7-7')}</summary>${x.detail.map(y=>`<div class="fait"><div><strong>${esc(y.n)}</strong><span class="petit">${y.s} × ${esc(y.r)||'libre'}</span></div><div>${y.kg.length?`<b>${kgs(y.kg)}</b>${y.prevu!=null&&y.kg.some(k=>k!==y.prevu)?`<span class="petit">prévu ${fr(y.prevu)} kg</span>`:''}`:''}</div></div>`).join('')}</details>`:'';
+const contenu=x=>x.detail?.length?`<details><summary>Voir les exercices ${ic('M5 9l7 7 7-7')}</summary>${x.detail.map(y=>`<div class="fait"><div><strong>${esc(y.n)}</strong><span class="petit">${y.s?`${y.s}${y.sn>y.s?` sur ${y.sn}`:''} × ${esc(y.r)||'libre'}`:'Pas fait'}</span></div><div>${y.kg.length?`<b>${kgs(y.kg)}</b>${y.prevu!=null&&y.kg.some(k=>k!==y.prevu)?`<span class="petit">prévu ${fr(y.prevu)} kg</span>`:''}`:''}</div></div>`).join('')}</details>`:'';
 const ressenti=x=>x.avis?` <span class="etiq ${x.avis==='Dur'?'att':''}">${esc(x.avis)}</span>`:'';
 
 // ----- Adhérents

@@ -47,7 +47,8 @@ nav svg{padding:3px 14px;width:52px;height:28px}
 .sem .ok{background:var(--n);color:#fff}
 .mot{border-top:1px solid var(--l);padding:20px 0}
 .mot p{margin-top:6px}
-.pese{display:flex;align-items:end;justify-content:space-between;width:100%;text-align:left;border-top:1px solid var(--l);padding:20px 0}
+.pese button:first-child{display:flex;flex:1;align-items:end;justify-content:space-between;text-align:left;padding:20px 0}
+.pese{display:flex;align-items:center;gap:8px;border-top:1px solid var(--l)}
 .pese b{font-size:34px}
 /* programme */
 details{border-bottom:1px solid var(--l)}
@@ -208,3 +209,23 @@ button:disabled{opacity:.5}
 .etiq.chg{background:var(--n);color:#fff}
 .lig details{border:0}.lig summary{display:inline-flex;padding:6px 0;font-weight:600;font-size:15px;min-height:44px;gap:6px;color:var(--mf)}
 .lig details .fait:last-child{border:0}
+
+/* 1.3 : séance passée en entier */
+.oeil{width:48px;height:48px;border-radius:50%;background:var(--mc);display:grid;place-items:center;flex:none}
+.pese button:first-child>.petit{align-self:center}
+.bilan{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:14px;align-items:center;margin:16px 0 18px}.bilan h1{margin:0 0 12px!important;overflow-wrap:anywhere}
+.tour{position:relative;width:124px}.tour span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.2}.tour b{font-size:38px}
+.trois3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);justify-content:space-between;gap:12px;background:var(--n2);border-radius:18px;padding:12px 18px;font-size:15px}.trois3 b{font-size:25px;display:block;white-space:nowrap}
+.cexo{background:#f3f8f6;border-radius:22px;padding:14px;margin-top:12px}
+.cexo1{display:flex;gap:14px;align-items:center}.cexo1>div{flex:1}.cexo h3{font-size:18px;line-height:1.2;font-weight:800;margin-bottom:3px}
+.mini{width:88px;border-radius:14px;overflow:hidden;background:var(--mc);padding:0;flex:none}.mini svg,.mini video,.mini img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.coche{width:34px;height:34px;border-radius:50%;background:var(--m);display:grid;place-items:center;flex:none}.coche svg{width:20px;stroke-width:3.2}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}
+.series div{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;line-height:1.25;border:2px solid transparent}
+.series small{display:block;font-size:13px;color:var(--g)}.series b{display:block;font-size:17px;font-weight:800;white-space:nowrap}.series span{font-size:14px}
+.series .autre{background:var(--n);color:#fff}.series .autre small{color:#b9c5c1}.series .non{background:none;border:2px dashed #c3cecb;color:var(--g)}
+.tot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin-top:12px;font-size:15px}
+.rate{background:none;border:2px dashed #c3cecb}.rate .mini{opacity:.45}
+.barre10{height:10px;border-radius:5px;background:#dbe5e1;margin-top:14px;overflow:hidden}.barre10 i{display:block;height:100%;background:var(--m)}
+.pad>.motadh{margin-top:18px!important}
+.oeil[aria-pressed=true]{background:var(--n);color:#fff}
