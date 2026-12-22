@@ -25,7 +25,7 @@ svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
-nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l);background:#fff}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--l);background:#fff}
 nav button{display:grid;justify-items:center;gap:2px;padding:9px 0 10px;font-size:13px;font-weight:600;color:var(--g)}
 nav button[aria-current]{color:var(--n);font-weight:800}
 nav button[aria-current] svg{background:var(--m);border-radius:12px}
@@ -190,3 +190,21 @@ button:disabled{opacity:.5}
 .vig{width:80px;height:64px;border-radius:12px;background:var(--mc);overflow:hidden;display:grid;place-items:center;flex:none;color:var(--mf);font-weight:800}.vig svg[data-d],.vig img{width:100%;height:100%;object-fit:cover}
 .case{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:16px;min-height:44px}.case input{width:22px;height:22px;accent-color:var(--mf)}
 @media(max-width:620px){.rang{grid-template-columns:minmax(0,1fr) auto}.rang .cache{display:none}.exo2{grid-template-columns:1fr 1fr}.exo2>button:first-child{grid-column:1/-1}.exo2 .b2{justify-content:center}.bloc3 b{font-size:26px}.bloc3{font-size:14px}}
+
+/* 1.2 */
+.sem button{border-radius:14px;padding:12px;background:var(--mc);font-weight:700;font-size:14px;line-height:1.3;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:3px solid transparent;overflow-wrap:anywhere}
+.sem button[aria-pressed=true]{background:var(--mc);color:var(--n);border-color:var(--n)!important}
+.sem span{font-weight:500;font-size:13px}.sem span.ok{background:none;color:#0a4f3a;font-weight:700}
+.prevu{font-size:14px;color:var(--m);padding:4px 0 2px}
+.conf{margin-top:auto;background:#fff;color:var(--n);border-radius:20px;padding:16px}.conf p{margin-bottom:12px;font-weight:600}.conf p b{white-space:nowrap}
+.conf div{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}.conf .b2{justify-content:center;min-height:60px}
+.mois{margin:22px 0 4px;font-size:19px}.mois::first-letter{text-transform:uppercase}
+.sea1{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:14px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--l);padding:12px 0}
+.sea1 strong,.sea1 .petit{display:block}.date{background:var(--mc);border-radius:14px;text-align:center;padding:7px 0;font-size:13px;font-weight:600;line-height:1.2}.date b{display:block;font-size:24px}
+.fait{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--l);padding:12px 0}.fait .petit{display:block}.fait>div:last-child{text-align:right}
+/* coach : charges changées */
+.mod{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:7px 12px;margin:8px 8px 0 0;font-size:15px;background:#fdeccb;color:#4f3200}
+.mod.plus{background:var(--mc);color:#08402f}.mod i{font-style:normal;font-weight:800}.mod s{opacity:.7}
+.etiq.chg{background:var(--n);color:#fff}
+.lig details{border:0}.lig summary{display:inline-flex;padding:6px 0;font-weight:600;font-size:15px;min-height:44px;gap:6px;color:var(--mf)}
+.lig details .fait:last-child{border:0}
