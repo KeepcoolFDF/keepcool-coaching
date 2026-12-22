@@ -229,3 +229,6 @@ button:disabled{opacity:.5}
 .barre10{height:10px;border-radius:5px;background:#dbe5e1;margin-top:14px;overflow:hidden}.barre10 i{display:block;height:100%;background:var(--m)}
 .pad>.motadh{margin-top:18px!important}
 .oeil[aria-pressed=true]{background:var(--n);color:#fff}
+/* logo */
+img.marque{display:block;height:40px;width:auto;flex:none}img.marque.grand{height:auto;width:min(66vw,250px);margin:0 auto 10px}
+@media(max-width:480px){.coach img.marque{height:32px}}
