@@ -36,6 +36,14 @@ const intensite=t=>{t=String(t??'').trim();const m=t.match(/^(?:niv(?:eau)?\.?\s
 const pouls=t=>{t=String(t??'').trim();return sansUnite(t)?t+' bpm':t};
 const objectifs=x=>[['Distance',distance(x.distance)],['Calories',calories(x.calories)],['Intensité',intensite(x.intensite)],['Pouls visé',pouls(x.fc)]].filter(o=>o[1]);
 const enClair=O=>O.map(([l,v])=>l==='Intensité'&&!/^niveau/i.test(v)?'intensité '+v[0].toLowerCase()+v.slice(1):l==='Intensité'?v[0].toLowerCase()+v.slice(1):l==='Pouls visé'?'pouls '+v:v).join(', ');
+// Intervalle de répétitions : « 10-15 », « 10 à 15 », « 10/15 ». Une suite de trois nombres (pyramide) n'en est pas un.
+const plage=r=>{const m=String(r??'').match(/^\s*(\d+)\s*(?:-|–|à|\/)\s*(\d+)\s*$/);return m&&+m[1]<+m[2]?[+m[1],+m[2]]:null};
+// Palier de charge : 5 kg pour les gros groupes musculaires, 2,5 kg pour les petits et tout ce qui se fait aux haltères
+const palier=(nom,e)=>{const n=cle(nom),z=cle(e?.zone);if(/halter|kettlebell/.test(n+' '+cle(e?.machine)))return 2.5;return/quadri|cuiss|jambe|dos|pector|fess|ischio|corps entier/.test(z)?5:2.5};
+// Double progression, à partir de la dernière fois : g = {but, rv: répétitions validées, sn: séries prévues, kg}
+// Toutes les séries validées : une répétition de plus. Haut de l'intervalle partout : monter la charge. Sinon : même objectif.
+function apres(g,[bas,haut]){const m=Math.min(...g.rv),k=g.kg.at(-1)??null,ok=g.rv.length>=g.sn&&g.rv.every(v=>v>=g.but)&&g.kg.every(v=>v===k);
+ return ok?m>=haut?{but:haut,monte:true}:{but:Math.min(haut,Math.max(bas,m+1)),plus:true}:{but:Math.min(haut,Math.max(bas,g.but))}}
 // « 4 séries × 8-12 », mais « 1 série : 5 km »
 const fois=r=>!r?'':(/^\d+(?:[-/]|$)/.test(r)?' × ':' : ')+esc(r);
 const kilos=t=>{const m=String(t??'').match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilos?)?\s*$/i);return m?+m[1].replace(',','.'):null};

@@ -38,9 +38,9 @@ const mod=(n,a,b,x='')=>`<span class="mod ${b>a?'plus':'moins'}"><i aria-hidden=
 const mods=x=>(x.detail||[]).filter(y=>y.prevu!=null&&y.kg.some(k=>k!==y.prevu)).map(y=>{const l=[...y.kg].reverse().find(k=>k!==y.prevu);return mod(y.n,y.prevu,y.kg[y.kg.length-1]!==y.prevu?y.kg[y.kg.length-1]:l)}).join('');
 // Séries pas réussies : ce qui a été fait sur ce qui était demandé
 const dur=v=>v<60?v+' s':mn(v);
-const rates=(y,x='')=>{const F=(y.f||[]).map((v,q)=>v==null?null:`série ${q+1} : <b>${y.d?`${dur(v)} sur ${dur(y.d)}`:`${v} sur ${parseInt(y.r)||'?'}`}</b>${y.kg?.[q]!=null?` à ${fr(y.kg[q])} kg`:''}`).filter(Boolean);return F.length?`<span class="mod rat"><i aria-hidden="true">✕</i><span>${esc(y.n)}${x}, ${F.join(', ')}</span></span>`:''};
+const rates=(y,x='')=>{const F=(y.f||[]).map((v,q)=>v==null?null:`série ${q+1} : <b>${y.d?`${dur(v)} sur ${dur(y.d)}`:`${v} sur ${y.but||parseInt(y.r)||'?'}`}</b>${y.kg?.[q]!=null?` à ${fr(y.kg[q])} kg`:''}`).filter(Boolean);return F.length?`<span class="mod rat"><i aria-hidden="true">✕</i><span>${esc(y.n)}${x}, ${F.join(', ')}</span></span>`:''};
 const echecs=x=>(x.detail||[]).map(y=>rates(y)).join('');
-const contenu=x=>x.detail?.length?`<details><summary>Voir les exercices ${ic('M5 9l7 7 7-7')}</summary>${x.detail.map(y=>`<div class="fait"><div><strong>${esc(y.n)}</strong><span class="petit">${y.s?`${y.s}${y.sn>y.s?` sur ${y.sn}`:''}${fois(y.r)||' × libre'}`:'Pas fait'}</span></div><div>${y.kg.length?`<b>${kgs(y.kg)}</b>${y.prevu!=null&&y.kg.some(k=>k!==y.prevu)?`<span class="petit">prévu ${fr(y.prevu)} kg</span>`:''}`:''}</div></div>`).join('')}</details>`:'';
+const contenu=x=>x.detail?.length?`<details><summary>Voir les exercices ${ic('M5 9l7 7 7-7')}</summary>${x.detail.map(y=>`<div class="fait"><div><strong>${esc(y.n)}</strong><span class="petit">${y.s?`${y.s}${y.sn>y.s?` sur ${y.sn}`:''}${fois(y.r)||' × libre'}${y.rv?.length?`<br>Répétitions : ${y.rv.join(' / ')}, objectif ${y.but}`:''}`:'Pas fait'}</span></div><div>${y.kg.length?`<b>${kgs(y.kg)}</b>${y.prevu!=null&&y.kg.some(k=>k!==y.prevu)?`<span class="petit">prévu ${fr(y.prevu)} kg</span>`:''}`:''}</div></div>`).join('')}</details>`:'';
 const ressenti=x=>x.avis?` <span class="etiq ${x.avis==='Dur'?'att':''}">${esc(x.avis)}</span>`:'';
 
 // ----- Adhérents
