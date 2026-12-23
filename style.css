@@ -269,3 +269,4 @@ html:has(>body.coach){height:auto}
 .accord .go:disabled{opacity:.4}.accord .perr{color:#b3261e;font-weight:600}
 .oubli{display:inline-block;margin-left:10px;background:#fdeccb;color:#4f3200;border-radius:9px;padding:2px 9px;font-size:13px;font-weight:700}
 .oublis{background:#fdeccb;color:#4f3200;border-radius:18px;padding:16px;margin-bottom:22px;display:grid;gap:12px}
+.nouv{display:inline-block;font-style:normal;font-weight:700;white-space:nowrap;background:var(--mc);color:#08402f;border-radius:9px;padding:2px 9px;font-size:14px}
