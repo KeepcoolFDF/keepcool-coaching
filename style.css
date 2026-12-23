@@ -222,7 +222,7 @@ button:disabled{opacity:.5}
 .coche{width:34px;height:34px;border-radius:50%;background:var(--m);display:grid;place-items:center;flex:none}.coche svg{width:20px;stroke-width:3.2}
 .series{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}
 .series div{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;line-height:1.25;border:2px solid transparent}
-.series small{display:block;font-size:13px;color:var(--g)}.series b{display:block;font-size:17px;font-weight:800;white-space:nowrap}.series span{font-size:14px}
+.series small{display:block;font-size:13px;color:var(--g)}.series div{min-width:0}.series b{display:block;font-size:17px;font-weight:800;overflow-wrap:anywhere}.series span{font-size:14px}
 .series .autre{background:var(--n);color:#fff}.series .autre small{color:#b9c5c1}.series .non{background:none;border:2px dashed #c3cecb;color:var(--g)}
 .tot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin-top:12px;font-size:15px}
 .rate{background:none;border:2px dashed #c3cecb}.rate .mini{opacity:.45}
@@ -263,3 +263,4 @@ html:has(>body.coach){height:auto}
 .evo{font-size:14px;font-weight:600;color:var(--g);margin-top:8px}.evo.plus{color:var(--mf)}
 .conf input:focus,.conf input:focus-visible{outline:3px solid var(--mf);outline-offset:0;border-color:var(--mf)}
 .proch{list-style:none;padding:0;margin:8px 0 24px}.proch li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--l)}.proch span{flex:none;color:var(--g);font-weight:600}.proch .plus span{color:var(--mf);font-weight:800}
+.cexo1 .petit{display:block}.cexo1 .etiq{white-space:nowrap}
