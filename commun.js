@@ -3,7 +3,7 @@
 const PUBLIC='/storage/v1/object/public/exercices/';
 const $=q=>document.querySelector(q);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const fr=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const fr=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2});
 const mn=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const fichier=p=>CONFIG.url+PUBLIC+p.split('/').map(encodeURIComponent).join('/');
 // Même règle que app_cle() dans la base : « Presse à cuisses » = « presse a  CUISSES »
@@ -27,18 +27,30 @@ function secs(t,u){if(t==null||t==='')return 0;if(typeof t==='number')t=String(t
  if(/min|mn|'(?!')|’|\bm\b/.test(r)&&!/^\s*s/.test(r))return Math.round(n*60);
  if(/s|"|''/.test(r))return Math.round(n);
  return Math.round(u==='s'||n>=10?n:n*60)}
+// Nombre écrit sans unité : « 10 » en cardio veut dire 10 min, « 5 » en distance 5 km
+const sansUnite=t=>/\d/.test(t)&&!/[a-z'’":]/i.test(t.replace(/\bà\b/g,''));
+function duree(t,type){t=String(t??'');if(sansUnite(t)){const n=+t.replace(',','.').match(/\d+(?:\.\d+)?/)[0];if(type==='cardio'||type==='echauffement'&&n<=20)return Math.round(n*60)}return secs(t)}
+const distance=t=>{t=String(t??'').trim();return sansUnite(t)?t+(parseFloat(t.replace(',','.'))<=50?' km':' m'):t};
+const calories=t=>{t=String(t??'').trim();return t&&(sansUnite(t)?t+' kcal':t.replace(/\bk?cal(ories)?\b/i,'kcal'))};
+const intensite=t=>{t=String(t??'').trim();const m=t.match(/^(?:niv(?:eau)?\.?\s*)?(\d+)$/i);return m?'Niveau '+m[1]:t&&t[0].toUpperCase()+t.slice(1)};
+const pouls=t=>{t=String(t??'').trim();return sansUnite(t)?t+' bpm':t};
+const objectifs=x=>[['Distance',distance(x.distance)],['Calories',calories(x.calories)],['Intensité',intensite(x.intensite)],['Pouls visé',pouls(x.fc)]].filter(o=>o[1]);
+const enClair=O=>O.map(([l,v])=>l==='Intensité'&&!/^niveau/i.test(v)?'intensité '+v[0].toLowerCase()+v.slice(1):l==='Intensité'?v[0].toLowerCase()+v.slice(1):l==='Pouls visé'?'pouls '+v:v).join(', ');
+// « 4 séries × 8-12 », mais « 1 série : 5 km »
+const fois=r=>!r?'':(/^\d+(?:[-/]|$)/.test(r)?' × ':' : ')+esc(r);
 const kilos=t=>{const m=String(t??'').match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilos?)?\s*$/i);return m?+m[1].replace(',','.'):null};
 const entier=(t,d,max=30)=>{const m=String(t??'').match(/\d+/);return m?Math.min(max,Math.max(1,+m[0])):d};
 const TITRES={echauffement:'Échauffement',muscu:'Musculation',superset:'Superset',circuit:'Circuit',tabata:'Tabata',cardio:'Cardio',gainage:'Gainage',retour:'Fin de séance'};
 // Une séance devient une suite d'efforts : un effort = une série à faire, puis un repos.
 function efforts(seance){const L=[],blocs=seance.blocs||[{type:'muscu',exercices:seance.exercices||[]}];
- blocs.forEach((b,bi)=>{const X=(b.exercices||[]).filter(x=>x?.nom);if(!X.length)return;
-  const base=(x,xi)=>({x:bi+'-'+xi,t:b.type,b:b.titre||TITRES[b.type]||'Séance',bk:b.consignes||'',n:x.nom,r:String(x.repetitions??''),d:secs(x.duree),c:kilos(x.charge),ct:String(x.charge??''),k:x.consignes||'',tempo:x.tempo||'',i:[x.distance,x.calories,x.intensite,x.fc&&'FC '+x.fc].filter(Boolean).join(', '),mot:'Série'});
+ blocs.forEach((b,bi)=>{const X=(b.exercices||[]).filter(x=>x?.nom).map(x=>{const m=!x.repetitions&&String(x.series??'').match(/^\s*(\d+)\s*[x×]\s*(\d+(?:-\d+)?)\s*$/i);return m?{...x,series:m[1],repetitions:m[2]}:x});if(!X.length)return;
+  const base=(x,xi)=>({x:bi+'-'+xi,t:b.type,b:b.titre||TITRES[b.type]||'Séance',bk:b.consignes||'',n:x.nom,r:String(x.repetitions??''),d:duree(x.duree,b.type),c:kilos(x.charge),ct:String(x.charge??''),k:x.consignes||'',tempo:x.tempo||'',o:objectifs(x),i:enClair(objectifs(x)),mot:'Série'});
   if(b.type==='superset'){const N=entier(b.series,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),s,sn:N,p:i===X.length-1&&s<N?secs(b.repos):0}))}
   else if(b.type==='circuit'){const N=entier(b.tours,1);for(let s=1;s<=N;s++)X.forEach((x,i)=>L.push({...base(x,i),mot:'Tour',s,sn:N,p:i<X.length-1?secs(b.repos_exercices):s<N?secs(b.repos_tours):0}))}
-  else if(b.type==='tabata'){const N=entier(b.series,1),R=entier(b.rounds,8);for(let s=1;s<=N;s++)for(let q=0;q<R;q++)L.push({...base(X[q%X.length],q%X.length),r:'',d:secs(b.travail,'s')||20,auto:q>0,mot:'Round',s:(s-1)*R+q+1,sn:N*R,p:q<R-1?secs(b.recuperation,'s')||10:s<N?secs(b.repos_series):0})}
+  else if(b.type==='tabata'){const N=entier(b.series,1),R=entier(b.rounds,8);for(let s=1;s<=N;s++)for(let q=0;q<R;q++)L.push({...base(X[q%X.length],q%X.length),r:'',o:[],i:'',d:secs(b.travail,'s')||20,auto:q>0,mot:'Round',s:(s-1)*R+q+1,sn:N*R,p:q<R-1?secs(b.recuperation,'s')||10:s<N?secs(b.repos_series):0})}
   else X.forEach((x,i)=>{const N=entier(x.series,1);for(let s=1;s<=N;s++)L.push({...base(x,i),s,sn:N,p:secs(x.repos)})})});
  if(L.length)L[L.length-1].p=0;return L}
-const minutes=L=>Math.max(5,Math.round(L.reduce((a,e)=>a+(e.d||40)+e.p,0)/300)*5);
+const estime=e=>{const D=e.o?.find(o=>o[0]==='Distance')?.[1],K=e.o?.find(o=>o[0]==='Calories')?.[1],n=t=>parseFloat(t.replace(',','.'))||0;return D?n(D)*(/km/i.test(D)?300:.3):K?n(K)*6:40};
+const minutes=L=>Math.max(5,Math.round(L.reduce((a,e)=>a+(e.d||estime(e))+e.p,0)/300)*5);
 // Fichiers du site gardés sur le téléphone : ouverture sans réseau (voir sw.js)
 try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch{}
