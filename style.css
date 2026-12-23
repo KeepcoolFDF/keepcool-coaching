@@ -264,3 +264,6 @@ html:has(>body.coach){height:auto}
 .conf input:focus,.conf input:focus-visible{outline:3px solid var(--mf);outline-offset:0;border-color:var(--mf)}
 .proch{list-style:none;padding:0;margin:8px 0 24px}.proch li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--l)}.proch span{flex:none;color:var(--g);font-weight:600}.proch .plus span{color:var(--mf);font-weight:800}
 .cexo1 .petit{display:block}.cexo1 .etiq{white-space:nowrap}
+.accord h2{margin-top:22px}.accord h2:first-child{margin-top:4px}.accord ul{margin:8px 0;padding-left:20px;line-height:1.55}.accord .petit{text-align:center;margin-top:14px}
+.okacc{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;border:2px solid var(--n);border-radius:20px;padding:16px;margin:26px 0 16px;font-weight:700;line-height:1.4}.okacc input{width:30px;height:30px;margin:0;accent-color:var(--mf)}
+.accord .go:disabled{opacity:.4}.accord .perr{color:#b3261e;font-weight:600}
