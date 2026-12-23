@@ -12,11 +12,21 @@ let s={v:'accueil',mesure:'poids'},L=[],son=null,verrou=null,fiche=null,retour=n
 const jour=t=>{const m=String(t).match(/^(\d{4})-(\d\d)-(\d\d)$/),x=m?new Date(+m[1],m[2]-1,+m[3]):new Date(t);return x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
 const lundi=()=>{const x=new Date;x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 
+// ---------- Installation ----------
+// Android : le manifeste. iPhone : l'icône garde l'adresse affichée, qui doit donc contenir le lien personnel
+// (l'appli installée n'y partage pas la mémoire de Safari).
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1,INST=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;let invite=null;
+if(!IOS){const l=document.createElement('link');l.rel='manifest';l.href='appli.webmanifest';document.head.append(l)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;if(s.v==='accueil'&&d)dessine()});
+addEventListener('appinstalled',()=>{invite=null;if(s.v==='accueil'&&d)dessine()});
+const install=()=>INST||lis('pasinst')||!(invite||IOS)?'':`<div class="inst"><img src="icone.png" alt=""><div><b>Installe l’appli sur ton téléphone</b><p>${IOS?'Touche le bouton Partager, puis « Sur l’écran d’accueil ». À la première ouverture, retape ton code.':'Elle s’ouvre en un geste, comme les autres.'}</p><div>${IOS?'':'<button class="go" data-a="installer">Installer</button>'}<button class="b2" data-a="plustard">${IOS?'J’ai compris':'Plus tard'}</button></div></div></div>`;
+
 // ---------- Connexion ----------
 async function demarre(){
  const h=location.hash.match(/^#a=([0-9a-f]{48})$/)?.[1];
  if(h&&h!==jeton){['session','data','encours','attente','histo','cache'].forEach(k=>ecris(k));session=null;jeton=h;ecris('jeton',h)}
  if(!jeton)return message('Ouvre le lien envoyé par ton coach','Cette appli s’ouvre avec ton lien personnel ou ton QR code.');
+ if(IOS&&!INST&&!h)try{history.replaceState(null,'','#a='+jeton)}catch{}
  if(session)return charge();
  connexion()}
 async function connexion(){session=null;ecris('session');code='';premier=null;
@@ -51,7 +61,7 @@ async function envoie(){let A=lis('attente',[]);for(const x of[...A]){try{const 
 addEventListener('online',()=>session&&d&&envoie());
 
 // ---------- Séance ----------
-const ef=()=>L[s.p],fait=i=>s.f.includes(i),ck=e=>`${cle(P[s.i].nom).slice(0,40)}|${e.x}|${cle(e.n).slice(0,60)}`,charge0=e=>s.ch[ck(e)]??d.charges?.[ck(e)]??e.c;
+const ef=()=>L[s.p],fait=i=>s.f.includes(i),ck=(e,nom=P[s.i].nom)=>`${cle(nom).slice(0,40)}|${e.x}|${cle(e.n).slice(0,60)}`,charge0=e=>s.ch[ck(e)]??d.charges?.[ck(e)]??e.c;
 const pas=v=>v<10?1:2.5;
 // Ce qui a été fait, exercice par exercice : gardé dans l'historique et montré au coach
 const detail=()=>exos().map(x=>{const I=s.f.filter(i=>L[i].x===x).sort((a,b)=>a-b),e=L.find(y=>y.x===x);return{k:ck(e),b:e.b,n:e.n,s:I.length,sn:L.filter(y=>y.x===x).length,r:e.r||(e.d?mn(e.d):e.i),prevu:e.c,...(e.d&&!e.r?{d:e.d}:{}),f:I.map(i=>s.r?.[i]??null),kg:charge0(e)!=null?I.map(i=>s.kg[i]):[]}});
@@ -60,16 +70,17 @@ const faites=()=>{const M=new Map;for(const x of d.seances||[])if(new Date(x.fai
 const leJour=t=>t.toDateString()===new Date().toDateString()?'aujourd’hui':t.toLocaleDateString('fr-FR',{weekday:'long'});
 const garde=()=>['seance','repos','fin'].includes(s.v)&&ecris('encours',s);
 const det=e=>e.d&&!e.r?mn(e.d):`${esc(e.r)||esc(e.i)||'—'}${/^\d/.test(e.r)?' répétitions':''}${charge0(e)!=null?` à ${fr(charge0(e))} kg`:e.ct?` (${esc(e.ct)})`:''}`;
-const quoi=e=>{const t=e.d&&!e.r?(e.d<60?e.d+' s':e.d%60?mn(e.d)+' min':e.d/60+' min'):`${esc(e.r)||esc(e.i)||'libre'}${e.c!=null?` · ${fr(e.c)} kg`:e.ct?` · ${esc(e.ct)}`:''}`;return(e.sn>1?e.sn+' × ':'')+t};
+// Programme : la charge utilisée en ce moment, et celle du coach si l'adhérent l'a changée
+const quoi=(e,nom)=>{const k=d.charges?.[ck(e,nom)]??e.c,t=e.d&&!e.r?(e.d<60?e.d+' s':e.d%60?mn(e.d)+' min':e.d/60+' min'):`${esc(e.r)||esc(e.i)||'libre'}${e.c!=null?` · ${k===e.c?`${fr(k)} kg`:`<b>${fr(k)} kg</b>`}`:e.ct?` · ${esc(e.ct)}`:''}`;return(e.sn>1?e.sn+' × ':'')+t+(e.c!=null&&k!==e.c?`<br>prévu : ${fr(e.c)} kg`:'')};
 const V={
 accueil(){const F=faites(),p=P.findIndex(x=>!F.has(x.nom)),i=P[s.sel]?s.sel:p<0?0:p,b=d.balance||[],l=b[b.length-1];return`${horsLigne?'<p class="avis">Hors connexion : tu peux quand même faire ta séance.</p>':''}<div class="noir hero"><div class="tete"><img class="marque" src="marque.png" alt="Keepcool"><button class="rond" data-a="verrou" aria-label="Verrouiller">${ic(I.cad)}</button></div>
 <h1>Bonjour ${esc(d.prenom)}</h1><p class="petit">${!P.length?'Ton programme arrive bientôt.':P[s.sel]?'Voici la séance que tu as choisie.':p<0?'Toutes tes séances de la semaine sont faites, bravo.':'Ta prochaine séance est prête.'}</p>
 ${P.length?`<div class="carte">${logo}<p style="font-weight:700">${F.has(P[i].nom)?`Déjà faite ${leJour(F.get(P[i].nom))}`:`Environ ${minutes(P[i].L)} min`}</p><h2>${esc(P[i].nom)}</h2><button class="go" data-a="start" data-i="${i}">${F.has(P[i].nom)?'Refaire la séance':'Commencer la séance'}</button></div>`:''}</div>
-<div class="pad">${P.length?(()=>{const n=P.filter(x=>F.has(x.nom)).length;return`<div class="semaine${n===P.length?' tout':''}"><div><h2>Ta semaine</h2><p>${n===P.length?'Toutes tes séances sont faites, bravo !':n?`${n} séance${n>1?'s':''} faite${n>1?'s':''}, encore ${P.length-n}`:'Aucune séance faite pour l’instant'}</p></div><b class="big">${n}/${P.length}</b><div class="jauge" aria-hidden="true">${P.map((x,q)=>`<i class="${q<n?'f':''}"></i>`).join('')}</div></div>
+<div class="pad">${install()}${P.length?(()=>{const n=P.filter(x=>F.has(x.nom)).length;return`<div class="semaine${n===P.length?' tout':''}"><div><h2>Ta semaine</h2><p>${n===P.length?'Toutes tes séances sont faites, bravo !':n?`${n} séance${n>1?'s':''} faite${n>1?'s':''}, encore ${P.length-n}`:'Aucune séance faite pour l’instant'}</p></div><b class="big">${n}/${P.length}</b><div class="jauge" aria-hidden="true">${P.map((x,q)=>`<i class="${q<n?'f':''}"></i>`).join('')}</div></div>
 <h2 style="margin-top:24px">Choisis ta séance</h2><div class="sem">${P.map((x,q)=>{const f=F.get(x.nom);return`<button class="${f?'faite':''}" data-a="choisir" data-i="${q}" aria-pressed="${q===i}"><i aria-hidden="true">${f?ic(I.ok):q+1}</i><span><b>${esc(x.nom)}</b>${f?`<span class="ok">Faite ${leJour(f)}</span>`:`À faire, environ ${minutes(x.L)} min`}</span></button>`}).join('')}</div>`})():''}
 ${d.mot?`<div class="mot"><h2>Le mot de ton coach</h2><p style="white-space:pre-line">${esc(d.mot)}</p></div>`:''}
 ${l?.poids?`<div class="pese"><button data-a="balance"><span>Dernière pesée<br><span class="petit">${jour(l.date)}</span></span>${lis('cache')?'<span class="petit">Poids caché</span>':`<b class="big">${fr(l.poids)} kg</b>`}</button><button class="oeil" data-a="cachepoids" aria-pressed="${!!lis('cache')}" aria-label="${lis('cache')?'Afficher mon poids':'Cacher mon poids'}">${ic(lis('cache')?I.oeilx:I.oeil)}</button></div>`:''}</div>`},
-programme(){return`<div class="noir hero"><img class="marque" src="marque.png" alt="Keepcool"><h1>Mon programme</h1><p class="petit">${esc(d.programme?.titre)||''}${d.programme?.du?` à partir du ${jour(d.programme.du)}`:''}</p></div><div class="pad" style="padding-top:6px">${d.programme?.consignes?`<p style="white-space:pre-line;padding:16px 0;border-bottom:1px solid var(--l)">${esc(d.programme.consignes)}</p>`:''}${P.map((x,i)=>{let b='',vu=new Set;return`<details><summary><span><h2>${esc(x.nom)}</h2><span class="petit">${new Set(x.L.map(e=>e.x)).size} exercices, environ ${minutes(x.L)} min</span></span>${ic(I.bas)}</summary>${x.L.map(y=>{if(vu.has(y.x))return'';vu.add(y.x);const t=y.b+y.x.split('-')[0];return`${t!==b?(b=t,`<div class="bloc">${esc(y.b)}</div>`):''}<div class="li">${media(y.n)?`<button data-a="demo" data-i="${esc(y.n)}">${ic(I.play)}${esc(y.n)}</button>`:`<span>${esc(y.n)}</span>`}<span>${quoi(y)}${y.p?`<br>repos ${mn(y.p)}`:''}</span></div>`}).join('')}<button class="go" data-a="start" data-i="${i}">Commencer</button></details>`}).join('')||'<p style="padding:20px 0">Ton coach n’a pas encore envoyé de programme.</p>'}</div>`},
+programme(){return`<div class="noir hero"><img class="marque" src="marque.png" alt="Keepcool"><h1>Mon programme</h1><p class="petit">${esc(d.programme?.titre)||''}${d.programme?.du?` à partir du ${jour(d.programme.du)}`:''}</p></div><div class="pad" style="padding-top:6px">${d.programme?.consignes?`<p style="white-space:pre-line;padding:16px 0;border-bottom:1px solid var(--l)">${esc(d.programme.consignes)}</p>`:''}${P.map((x,i)=>{let b='',vu=new Set;return`<details><summary><span><h2>${esc(x.nom)}</h2><span class="petit">${new Set(x.L.map(e=>e.x)).size} exercices, environ ${minutes(x.L)} min</span></span>${ic(I.bas)}</summary>${x.L.map(y=>{if(vu.has(y.x))return'';vu.add(y.x);const t=y.b+y.x.split('-')[0];return`${t!==b?(b=t,`<div class="bloc">${esc(y.b)}</div>`):''}<div class="li">${media(y.n)?`<button data-a="demo" data-i="${esc(y.n)}">${ic(I.play)}${esc(y.n)}</button>`:`<span>${esc(y.n)}</span>`}<span>${quoi(y,x.nom)}${y.p?`<br>repos ${mn(y.p)}`:''}</span></div>`}).join('')}<button class="go" data-a="start" data-i="${i}">Commencer</button></details>`}).join('')||'<p style="padding:20px 0">Ton coach n’a pas encore envoyé de programme.</p>'}</div>`},
 seance(){const x=ef(),E=exos(),k=E.indexOf(x.x),C=2*Math.PI*100,n=Math.min(x.sn,40),tr=C/n,ec=n>1?Math.min(16,tr*.3):0,ser=L.map((e,i)=>i).filter(i=>L[i].x===x.x),ok=fait(s.p),m=image(x.n),chrono=x.d&&!x.r,cg=s.att??charge0(x),fini=L.every((e,i)=>fait(i));
 return`<div class="sea noir"><div class="tete"><button class="rond" data-a="quitter" aria-label="Arrêter la séance">${ic(I.x)}</button><div class="seg">${E.map(y=>`<i class="${finis(y)?'f':y===x.x?'c':''}"></i>`).join('')}</div><span class="num" style="font-weight:700">${k+1}/${E.length}</span></div>
 <p class="bl">${esc(x.b)}</p><h1>${esc(x.n)}</h1>
@@ -146,6 +157,7 @@ const A={accueil:va('accueil'),programme:va('programme'),seances(){if(s.v!=='rev
  finir(){s.arr=Date.now();s.v='fin';eveil(0);dessine(1)},reprendre(){const n=suivant();if(n>=0)s.p=n;s.chrono=0;s.v='seance';eveil(1);dessine(1)},avis(a){s.avis=a;dessine()},
  terminer(){const x={id:s.id,faite_le:new Date(s.arr).toISOString(),nom:P[s.i].nom,minutes:Math.max(1,Math.round((s.arr-s.deb)/6e4)),series:s.f.length,kg:total(),avis:s.avis,note:s.note,charges:s.uti,detail:detail()};
   ecris('attente',[...lis('attente',[]),x]);ecris('encours');d.seances=[x,...(d.seances||[])];d.charges={...d.charges,...s.uti};ecris('data',{...d,balance:[]});ecris('histo',[x,...lis('histo',[])].slice(0,30));s={v:'accueil',mesure:'poids'};dessine(1);envoie()},
+ async installer(){const q=invite;invite=null;await q?.prompt();dessine()},plustard(){ecris('pasinst',1);dessine()},
  cachepoids(){ecris('cache',lis('cache')?null:1);const y=vue.scrollTop;dessine();vue.scrollTop=y;vue.querySelector('.oeil')?.focus({preventScroll:true})},mesure(k){s.mesure=k;dessine();vue.scrollTop=0},demo:ouvre,ferme,pause(){pause=!pause;ouvre(fiche)},lent(){lent=!lent;ouvre(fiche)},
  ch(n){if(occupe||code.length>5)return;err='';code+=n;dessine();if(code.length===6)valide()},eff(){code=code.slice(0,-1);dessine()}};
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;try{son??=new(window.AudioContext||window.webkitAudioContext)();son.resume()}catch{}A[b.dataset.a](b.dataset.i)});

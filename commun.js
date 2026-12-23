@@ -40,3 +40,5 @@ function efforts(seance){const L=[],blocs=seance.blocs||[{type:'muscu',exercices
   else X.forEach((x,i)=>{const N=entier(x.series,1);for(let s=1;s<=N;s++)L.push({...base(x,i),s,sn:N,p:secs(x.repos)})})});
  if(L.length)L[L.length-1].p=0;return L}
 const minutes=L=>Math.max(5,Math.round(L.reduce((a,e)=>a+(e.d||40)+e.p,0)/300)*5);
+// Fichiers du site gardés sur le téléphone : ouverture sans réseau (voir sw.js)
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch{}
