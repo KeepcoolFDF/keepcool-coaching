@@ -90,6 +90,7 @@ Sit-up|Abdos / gainage|Sans matériel|Pieds à plat;Déroule le dos en redescend
 Crunch machine|Abdos / gainage|Machine à abdos|Enroule le buste;Souffle en serrant
 Crunch à la poulie|Abdos / gainage|Poulie|Hanches fixes;Enroule le dos
 Relevé de jambes|Abdos / gainage|Chaise romaine|Bas du dos collé;Sans élan
+Relevé de jambes V-Crunch|Abdos / gainage|V-Crunch|Bassin contre l'appui, buste droit;Pieds sur les barres, monte lentement;Barre des pieds plus haute : plus facile;Mains plus loin du corps : plus facile
 Rotation du buste machine|Abdos / gainage|Machine à rotation|Charge légère;Mouvement lent
 Russian twist|Abdos / gainage|Sans matériel|Dos droit;Tourne les épaules
 Planche|Abdos / gainage|Sans matériel|Coudes sous les épaules;Corps aligné
@@ -107,10 +108,11 @@ Marche du fermier|Corps entier|Kettlebell|Buste droit;Petits pas
 Box jump|Corps entier|Box|Réception souple;Redescends en marchant
 Tirage TRX|Corps entier|TRX|Corps aligné;Serre les omoplates
 Thruster|Corps entier|Barre ou haltères|Descends comme un squat, dos droit;Pousse la charge avec l'élan des jambes;Garde les talons au sol
-Chest press debout|Pectoraux|Lady Corner|Dos contre l'appui;Poignées à hauteur de poitrine;Abdos serrés
-Machine à squat|Quadriceps|Lady Corner|Épaules bien calées sous les appuis;Genoux dans l'axe des pieds;Talons au sol
-Tirage horizontal debout|Dos|Lady Corner|Poitrine contre l'appui;Serre les omoplates;Épaules basses
-Extension triceps debout|Triceps|Lady Corner|Coudes près du corps, sans bouger;Tends sans à-coup;Buste droit
+Chest press debout|Pectoraux|Lady Corner|Un pied devant, un pied derrière;Poignées à hauteur de poitrine;Abdos serrés, dos droit
+Machine à squat|Quadriceps|Lady Corner|Épaules calées sous les appuis, mains sur les poignées;Genoux dans l'axe des pieds;Talons au sol
+Tirage horizontal debout|Dos|Lady Corner|Poitrine contre l'appui, genoux souples;Tire les coudes en arrière;Épaules basses
+Extension triceps debout|Triceps|Lady Corner|Un pied devant, un pied derrière;Mains sur les poignées, de chaque côté du corps;Tends les bras vers le bas, sans à-coup
+Extension de hanche debout|Fessiers|Lady Corner|Avant-bras sur l'appui, dos droit;Talon sur le rouleau, pousse jusqu'à jambe presque tendue;Toutes les répétitions d'un côté, puis de l'autre;Abdos serrés
 Étirement des hanches|Mobilité / étirements|Tapis de sol|Un genou au sol;Buste droit
 Étirement du dos|Mobilité / étirements|Tapis de sol|Fesses vers les talons;Bras loin devant
 Étirement des ischios|Mobilité / étirements|Tapis de sol|Dos long;Sans à-coups
@@ -121,6 +123,26 @@ Mobilité des épaules|Mobilité / étirements|Élastique|Bras tendus;Amplitude 
 Chat-vache|Mobilité / étirements|Tapis de sol|Arrondis puis creuse;Au rythme de la respiration
 Rouleau de massage|Mobilité / étirements|Rouleau|Mouvement lent;Évite les articulations
 Retour au calme|Mobilité / étirements|Tapis de course|Baisse la vitesse petit à petit;Respire par le nez
+Cours Full Body|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Full Body
+Cours Abdos|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Abdos
+Cours Action!|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Action!
+Cours Step|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Step;Règle la hauteur de ton step
+Cours Cuisses & Fessiers|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Cuisses & Fessiers
+Cours Danse|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Danse
+Cours Étirements|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Étirements;Sans à-coups
+Cours Gym|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Gym
+Cours Pilates|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Pilates
+Cours Power Yoga|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Power Yoga
+Cours Post Natal|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Post Natal;Reprends avec l'accord de ton médecin ou de ta sage-femme
+Cours Ballons & Bosu|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Ballons & Bosu;Prépare ton ballon ou ton Bosu
+Cours Barre au Sol|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Barre au Sol
+Cours HIIT|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie HIIT
+Cours Cardio Boxe|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Cardio Boxe
+Cours Trek|Cours vidéo|Studio vidéo|Sur l'écran du studio, choisis la catégorie Trek
+Cours Bike|Cours vidéo|Studio bike|Règle ta selle à hauteur de hanche;Lance ton cours sur l'écran du studio
+Cours Elliptique|Cours vidéo|Studio elliptique|Buste droit;Lance ton cours sur l'écran du studio
 `.trim().split('\n').map(l=>{const[nom,zone,machine,k]=l.split('|');return{nom,zone,machine,consignes:(k||'').split(';').filter(Boolean)}});
 // Ajoutés après la première liste : un bouton les propose aux clubs qui l'ont déjà importée
-const NOUVEAUX=['Vélo à bras','Thruster','Sit-up','Chest press debout','Machine à squat','Tirage horizontal debout','Extension triceps debout'];
+const NOUVEAUX=['Vélo à bras','Thruster','Sit-up','Chest press debout','Machine à squat','Tirage horizontal debout','Extension triceps debout','Extension de hanche debout','Relevé de jambes V-Crunch','Cours Full Body','Cours Abdos','Cours Action!','Cours Step','Cours Cuisses & Fessiers','Cours Danse','Cours Étirements','Cours Gym','Cours Pilates','Cours Power Yoga','Cours Post Natal','Cours Ballons & Bosu','Cours Barre au Sol','Cours HIIT','Cours Cardio Boxe','Cours Trek','Cours Bike','Cours Elliptique'];
+// Consignes de la version 2.2 écrites avant d'avoir vu les machines : remplacées si personne n'y a touché
+const PERIMEES={'Chest press debout':"Dos contre l'appui;Poignées à hauteur de poitrine;Abdos serrés",'Machine à squat':"Épaules bien calées sous les appuis;Genoux dans l'axe des pieds;Talons au sol",'Tirage horizontal debout':"Poitrine contre l'appui;Serre les omoplates;Épaules basses",'Extension triceps debout':"Coudes près du corps, sans bouger;Tends sans à-coup;Buste droit"};
