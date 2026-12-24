@@ -13,6 +13,7 @@ Stepper|Cardio|Stepper|Pied entier sur la marche;Sans t'appuyer sur les barres
 Escalier|Cardio|Simulateur d'escalier|Buste droit;Monte marche par marche
 SkiErg|Cardio|SkiErg|Tire avec le ventre et les bras;Genoux souples
 Air bike|Cardio|Air bike|Pousse et tire en même temps que tu pédales
+Vélo à bras|Cardio|Vélo à bras|Axe à hauteur des épaules;Dos droit, sans te balancer
 Corde à sauter|Cardio|Corde à sauter|Petits sauts sur l'avant du pied;Poignets souples
 Presse à cuisses|Quadriceps|Presse à cuisses|Genoux à angle droit au départ;Bas du dos collé au dossier;Ne verrouille pas les genoux
 Presse horizontale|Quadriceps|Presse horizontale|Pieds à plat, largeur du bassin;Ne verrouille pas les genoux
@@ -85,6 +86,7 @@ Barre au front|Triceps|Barre EZ|Coudes serrés;Descends lentement
 Extension triceps nuque|Triceps|Haltères|Coudes vers le haut;Ventre serré
 Triceps machine|Triceps|Machine à triceps|Épaules basses;Freine le retour
 Crunch|Abdos / gainage|Sans matériel|Enroule le haut du dos;Ne tire pas sur la nuque
+Sit-up|Abdos / gainage|Sans matériel|Pieds à plat;Déroule le dos en redescendant;Ne tire pas sur la nuque
 Crunch machine|Abdos / gainage|Machine à abdos|Enroule le buste;Souffle en serrant
 Crunch à la poulie|Abdos / gainage|Poulie|Hanches fixes;Enroule le dos
 Relevé de jambes|Abdos / gainage|Chaise romaine|Bas du dos collé;Sans élan
@@ -97,13 +99,18 @@ Bird dog|Abdos / gainage|Sans matériel|Dos plat;Allonge bras et jambe opposés
 Roue abdominale|Abdos / gainage|Roue abdominale|Ventre serré;Ne creuse pas le dos
 Mountain climber|Abdos / gainage|Sans matériel|Épaules au-dessus des mains;Hanches basses
 Burpees|Corps entier|Sans matériel|Pose les mains à plat;Ventre serré
-Kettlebell swing|Corps entier|Kettlebell|Pousse avec les hanches;Dos plat
+Kettlebell swing|Corps entier|Kettlebell|Plie les hanches, pas les genoux;Bras tendus et détendus, l'élan vient des hanches;La cloche flotte à hauteur de poitrine;Dos plat
 Soulevé de terre kettlebell|Corps entier|Kettlebell|Dos plat;Pousse dans le sol
 Wall ball|Corps entier|Médecine ball|Squat puis lance;Réceptionne en souplesse
 Battle rope|Corps entier|Corde ondulatoire|Genoux souples;Ventre serré
 Marche du fermier|Corps entier|Kettlebell|Buste droit;Petits pas
 Box jump|Corps entier|Box|Réception souple;Redescends en marchant
 Tirage TRX|Corps entier|TRX|Corps aligné;Serre les omoplates
+Thruster|Corps entier|Barre ou haltères|Descends comme un squat, dos droit;Pousse la charge avec l'élan des jambes;Garde les talons au sol
+Chest press debout|Pectoraux|Lady Corner|Dos contre l'appui;Poignées à hauteur de poitrine;Abdos serrés
+Machine à squat|Quadriceps|Lady Corner|Épaules bien calées sous les appuis;Genoux dans l'axe des pieds;Talons au sol
+Tirage horizontal debout|Dos|Lady Corner|Poitrine contre l'appui;Serre les omoplates;Épaules basses
+Extension triceps debout|Triceps|Lady Corner|Coudes près du corps, sans bouger;Tends sans à-coup;Buste droit
 Étirement des hanches|Mobilité / étirements|Tapis de sol|Un genou au sol;Buste droit
 Étirement du dos|Mobilité / étirements|Tapis de sol|Fesses vers les talons;Bras loin devant
 Étirement des ischios|Mobilité / étirements|Tapis de sol|Dos long;Sans à-coups
@@ -115,3 +122,5 @@ Chat-vache|Mobilité / étirements|Tapis de sol|Arrondis puis creuse;Au rythme d
 Rouleau de massage|Mobilité / étirements|Rouleau|Mouvement lent;Évite les articulations
 Retour au calme|Mobilité / étirements|Tapis de course|Baisse la vitesse petit à petit;Respire par le nez
 `.trim().split('\n').map(l=>{const[nom,zone,machine,k]=l.split('|');return{nom,zone,machine,consignes:(k||'').split(';').filter(Boolean)}});
+// Ajoutés après la première liste : un bouton les propose aux clubs qui l'ont déjà importée
+const NOUVEAUX=['Vélo à bras','Thruster','Sit-up','Chest press debout','Machine à squat','Tirage horizontal debout','Extension triceps debout'];
