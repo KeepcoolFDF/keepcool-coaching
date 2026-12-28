@@ -270,3 +270,6 @@ html:has(>body.coach){height:auto}
 .oubli{display:inline-block;margin-left:10px;background:#fdeccb;color:#4f3200;border-radius:9px;padding:2px 9px;font-size:13px;font-weight:700}
 .oublis{background:#fdeccb;color:#4f3200;border-radius:18px;padding:16px;margin-bottom:22px;display:grid;gap:12px}
 .nouv{display:inline-block;font-style:normal;font-weight:700;white-space:nowrap;background:var(--mc);color:#08402f;border-radius:9px;padding:2px 9px;font-size:14px}
+.pub{border-radius:24px;overflow:hidden;background:var(--m);color:var(--n);margin-bottom:20px}.pub1{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:12px;align-items:center;padding:20px 20px 0}.pub1 h2{font-size:25px;line-height:1.1}.pub1 svg{width:100%;background:var(--mc);border-radius:18px}
+.pub ul{list-style:none;margin:16px 0 0;padding:0 20px 18px;display:grid;gap:9px;font-weight:600}.pub li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center}.pub li svg{width:22px;height:22px}.pub2{background:var(--n);color:#fff;padding:16px 20px}.pub2 b{font-size:20px;color:var(--m)}
+*+.pub{margin-top:18px}
