@@ -275,3 +275,5 @@ html:has(>body.coach){height:auto}
 .pub2{padding:12px 20px 20px}.pub ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-weight:600}.pub li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center}.pub li svg{width:22px;height:22px;color:var(--m)}
 .prix{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:3px solid var(--m);margin:18px 0 16px;padding-top:14px;line-height:1.35}.prix span{flex:1;min-width:0}.prix .big{flex:none;margin-right:10px;padding-right:12px;font-size:52px;line-height:1;color:var(--m);white-space:nowrap}
 .pub .go{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:8px 12px}.pub .go svg{width:26px;height:26px;flex:none}.pub .petit{color:#b9c5c1;margin-top:12px;text-align:center}
+.defile{overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}.defile::-webkit-scrollbar{display:none}.graph .defile svg{display:block;max-width:none}.glisse{text-align:center;color:var(--n)!important;margin-top:4px}
+.nu{border:0;margin:0;padding:0;min-width:0}.nu:disabled{opacity:.75}
